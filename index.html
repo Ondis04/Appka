@@ -3,74 +3,153 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Appka – Přehled úkolů</title>
+    <title>LifeXP – Gamifikovaný životní tracker</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="app">
       <header class="app__header">
         <div>
-          <p class="app__eyebrow">Appka</p>
-          <h1>Přehled úkolů</h1>
+          <p class="app__eyebrow">LifeXP</p>
+          <h1>Gamifikovaný životní tracker</h1>
           <p class="app__subtitle">
-            Jednoduchá aplikace pro plánování dne, která ukládá úkoly přímo v prohlížeči.
+            Změňte každodenní návyky na RPG výpravy a sledujte svůj růst v reálném
+            čase.
           </p>
         </div>
-        <div class="stats" aria-live="polite">
-          <div>
-            <span class="stats__label">Celkem</span>
-            <span class="stats__value" id="total-count">0</span>
+        <div class="dashboard" id="dashboard" aria-live="polite">
+          <div class="dashboard__card">
+            <span class="dashboard__label">Úroveň</span>
+            <strong class="dashboard__value" id="level-value">0</strong>
           </div>
-          <div>
-            <span class="stats__label">Hotovo</span>
-            <span class="stats__value" id="done-count">0</span>
+          <div class="dashboard__card">
+            <span class="dashboard__label">Celkové XP</span>
+            <strong class="dashboard__value" id="xp-total">0</strong>
+          </div>
+          <div class="dashboard__card">
+            <span class="dashboard__label">XP dnes</span>
+            <strong class="dashboard__value" id="xp-today">0</strong>
+          </div>
+          <div class="dashboard__progress">
+            <div class="progress__meta">
+              <span>Postup na další úroveň</span>
+              <span id="xp-next">0 / 0 XP</span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress__fill" id="xp-progress"></div>
+            </div>
           </div>
         </div>
       </header>
 
+      <section class="panel panel--skills">
+        <div class="section-heading">
+          <h2>Skill strom</h2>
+          <p>Sledujte růst jednotlivých dovedností podle kategorií.</p>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </section>
+
       <section class="panel">
-        <form class="task-form" id="task-form">
-          <label class="task-form__label" for="task-input">Nový úkol</label>
-          <div class="task-form__controls">
+        <form class="habit-form" id="habit-form">
+          <div class="habit-form__heading">
+            <div>
+              <label class="habit-form__label" for="habit-input">Nový návyk</label>
+              <p class="habit-form__hint">Zadejte návyk a přidejte mu XP odměnu.</p>
+            </div>
+            <div class="habit-form__xp">
+              <span>XP odměna</span>
+              <strong id="xp-value">50 XP</strong>
+            </div>
+          </div>
+          <div class="habit-form__controls">
             <input
-              id="task-input"
-              name="task"
+              id="habit-input"
+              name="habit"
               type="text"
-              placeholder="Např. zavolat klientovi nebo připravit prezentaci"
+              placeholder="Např. ranní běh nebo 30 min učení"
               autocomplete="off"
               required
             />
-            <button type="submit">Přidat</button>
+            <select id="habit-category" name="category" aria-label="Kategorie dovednosti">
+              <option value="Fitness">Fitness</option>
+              <option value="Learning">Learning</option>
+              <option value="Productivity">Productivity</option>
+              <option value="Mental Health">Mental Health</option>
+              <option value="Social">Social</option>
+            </select>
+            <input
+              id="habit-xp"
+              name="xp"
+              type="range"
+              min="10"
+              max="100"
+              step="10"
+              value="50"
+              aria-label="XP odměna"
+            />
+            <button type="submit">Přidat návyk</button>
           </div>
-          <p class="task-form__hint" id="task-hint">Stiskněte Enter pro rychlé přidání.</p>
         </form>
 
-        <div class="filters" role="group" aria-label="Filtr úkolů">
+        <div class="filters" role="group" aria-label="Filtr návyků">
           <button class="filters__button is-active" data-filter="all">Vše</button>
-          <button class="filters__button" data-filter="open">Rozpracované</button>
-          <button class="filters__button" data-filter="done">Hotové</button>
+          <button class="filters__button" data-filter="active">Aktivní</button>
+          <button class="filters__button" data-filter="completed">Hotové</button>
+          <select id="filter-category" class="filters__select" aria-label="Kategorie">
+            <option value="all">Všechny kategorie</option>
+            <option value="Fitness">Fitness</option>
+            <option value="Learning">Learning</option>
+            <option value="Productivity">Productivity</option>
+            <option value="Mental Health">Mental Health</option>
+            <option value="Social">Social</option>
+          </select>
         </div>
 
-        <ul class="task-list" id="task-list"></ul>
+        <ul class="habit-list" id="habit-list"></ul>
+      </section>
+
+      <section class="panel panel--achievements">
+        <div class="section-heading">
+          <h2>Achievementy</h2>
+          <p>Odemkněte odměny za konzistenci a růst.</p>
+        </div>
+        <div class="achievement-grid" id="achievement-grid"></div>
       </section>
     </main>
 
     <footer class="footer">
       <p>
-        Tip: Úkoly jsou ukládány lokálně, takže se po obnovení stránky neztratí.
+        Tip: LifeXP ukládá váš postup lokálně, takže se po obnovení stránky neztratí.
       </p>
     </footer>
 
-    <template id="task-template">
-      <li class="task">
-        <label class="task__checkbox">
+    <template id="habit-template">
+      <li class="habit">
+        <label class="habit__checkbox">
           <input type="checkbox" />
-          <span class="task__text"></span>
+          <span class="habit__text"></span>
         </label>
-        <button class="task__delete" type="button" aria-label="Odstranit úkol">Smazat</button>
+        <div class="habit__meta">
+          <span class="habit__category"></span>
+          <span class="habit__xp"></span>
+        </div>
+        <button class="habit__delete" type="button" aria-label="Odstranit návyk">
+          Smazat
+        </button>
       </li>
     </template>
 
-    <script src="script.js"></script>
+    <div class="level-up" id="level-up" aria-live="polite" aria-hidden="true">
+      <div class="level-up__card">
+        <p>Level up!</p>
+        <h3>Dosáhl/a jste úrovně <span id="level-up-value">1</span></h3>
+        <button id="level-up-close" type="button">Pokračovat</button>
+      </div>
+    </div>
+
+    <div class="achievement-toast" id="achievement-toast" aria-live="polite"></div>
+
+    <script type="module" src="script.js"></script>
   </body>
 </html>
