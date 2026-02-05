@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Appka – Přehled úkolů</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div>
+          <p class="app__eyebrow">Appka</p>
+          <h1>Přehled úkolů</h1>
+          <p class="app__subtitle">
+            Jednoduchá aplikace pro plánování dne, která ukládá úkoly přímo v prohlížeči.
+          </p>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div>
+            <span class="stats__label">Celkem</span>
+            <span class="stats__value" id="total-count">0</span>
+          </div>
+          <div>
+            <span class="stats__label">Hotovo</span>
+            <span class="stats__value" id="done-count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel">
+        <form class="task-form" id="task-form">
+          <label class="task-form__label" for="task-input">Nový úkol</label>
+          <div class="task-form__controls">
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="Např. zavolat klientovi nebo připravit prezentaci"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Přidat</button>
+          </div>
+          <p class="task-form__hint" id="task-hint">Stiskněte Enter pro rychlé přidání.</p>
+        </form>
+
+        <div class="filters" role="group" aria-label="Filtr úkolů">
+          <button class="filters__button is-active" data-filter="all">Vše</button>
+          <button class="filters__button" data-filter="open">Rozpracované</button>
+          <button class="filters__button" data-filter="done">Hotové</button>
+        </div>
+
+        <ul class="task-list" id="task-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Tip: Úkoly jsou ukládány lokálně, takže se po obnovení stránky neztratí.
+      </p>
+    </footer>
+
+    <template id="task-template">
+      <li class="task">
+        <label class="task__checkbox">
+          <input type="checkbox" />
+          <span class="task__text"></span>
+        </label>
+        <button class="task__delete" type="button" aria-label="Odstranit úkol">Smazat</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
